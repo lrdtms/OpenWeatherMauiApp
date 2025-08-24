@@ -25,6 +25,7 @@ public class WeatherViewModel : BaseViewModel
 
     public WeatherViewModel(IWeatherService weatherService, ILocationService locationService)
     {
+        Console.WriteLine(">>> WeatherViewModel CONSTRUCTOR CALLED");
         _weatherService = weatherService;
         _locationService = locationService;
 
@@ -34,28 +35,45 @@ public class WeatherViewModel : BaseViewModel
 
     public async Task LoadWeatherAsync()
     {
-        if (IsBusy) return;
+        Console.WriteLine(">>> LoadWeatherAsync CALLED");
+
+        if (IsBusy)
+        {
+            Console.WriteLine(">>> Skipping, already busy");
+            return;
+        }
 
         try
         {
             IsBusy = true;
+            Console.WriteLine(">>> Getting location...");
 
-            // Get GPS location
             var location = await _locationService.GetCurrentLocationAsync();
+            Console.WriteLine($">>> Location: {location.Latitude}, {location.Longitude}");
 
-            // Tuples are value types, no need to check for null
             CurrentWeather = await _weatherService.GetCurrentWeatherAsync(location.Latitude, location.Longitude);
+
+            if (CurrentWeather == null)
+            {
+                Console.WriteLine(">>> WeatherService returned NULL");
+            }
+            else
+            {
+                Console.WriteLine($">>> Weather loaded: {CurrentWeather.City} {CurrentWeather.Temperature}°C");
+            }
         }
         catch (Exception ex)
         {
-            // TODO: handle error (logging or UI alert)
+            Console.WriteLine(">>> ERROR in LoadWeatherAsync:");
             Console.WriteLine(ex);
         }
         finally
         {
             IsBusy = false;
+            Console.WriteLine(">>> LoadWeatherAsync FINISHED");
         }
     }
+
 
 }
 

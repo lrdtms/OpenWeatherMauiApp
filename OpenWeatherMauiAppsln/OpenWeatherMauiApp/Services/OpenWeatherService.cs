@@ -22,19 +22,35 @@ public class OpenWeatherService : IWeatherService
     public async Task<WeatherInfo?> GetCurrentWeatherAsync(double latitude, double longitude)
     {
         var url = $"{BaseUrl}weather?lat={latitude}&lon={longitude}&appid={ApiKey}&units=metric";
-        var result = await _httpClient.GetFromJsonAsync<OpenWeatherResponse>(url);
-        if (result == null) return null;
+        Console.WriteLine($">>> Requesting URL: {url}");
 
-        return new WeatherInfo
+        try
         {
-            City = result.Name,
-            Temperature = result.Main.Temp,
-            Description = result.Weather.FirstOrDefault()?.Description ?? "",
-            Humidity = result.Main.Humidity,
-            WindSpeed = result.Wind.Speed,
-            Icon = result.Weather.FirstOrDefault()?.Icon ?? ""
-        };
+            var result = await _httpClient.GetFromJsonAsync<OpenWeatherResponse>(url);
+            Console.WriteLine(result == null
+                ? ">>> API returned NULL"
+                : ">>> API returned data successfully");
+
+            if (result == null) return null;
+
+            return new WeatherInfo
+            {
+                City = result.Name,
+                Temperature = result.Main.Temp,
+                Description = result.Weather.FirstOrDefault()?.Description ?? "",
+                Humidity = result.Main.Humidity,
+                WindSpeed = result.Wind.Speed,
+                Icon = result.Weather.FirstOrDefault()?.Icon ?? ""
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(">>> ERROR in GetCurrentWeatherAsync:");
+            Console.WriteLine(ex);
+            return null;
+        }
     }
+
 
     public async Task<IEnumerable<ForecastInfo>> GetForecastAsync(double latitude, double longitude)
     {

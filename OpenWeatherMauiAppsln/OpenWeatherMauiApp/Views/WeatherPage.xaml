@@ -10,21 +10,18 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
 
-            <Label Text="Current Weather"
-                   FontSize="24"
-                   HorizontalOptions="Center" />
+            <Label Text="{Binding CurrentWeather.City}" 
+       FontSize="20" 
+       HorizontalOptions="Center" />
 
-            <Label Text="{Binding Weather.CityName}" 
-                   FontSize="20" 
-                   HorizontalOptions="Center" />
+            <Label Text="{Binding CurrentWeather.Description}" 
+       FontSize="18" 
+       HorizontalOptions="Center" />
 
-            <Label Text="{Binding Weather.Description}" 
-                   FontSize="18" 
-                   HorizontalOptions="Center" />
+            <Label Text="{Binding CurrentWeather.Temperature, StringFormat='{0} °C'}"
+       FontSize="28"
+       HorizontalOptions="Center" />
 
-            <Label Text="{Binding Weather.Temperature, StringFormat='{0} °C'}"
-                   FontSize="28"
-                   HorizontalOptions="Center" />
 
             <Button Text="Refresh Weather"
                     Command="{Binding LoadWeatherCommand}"
