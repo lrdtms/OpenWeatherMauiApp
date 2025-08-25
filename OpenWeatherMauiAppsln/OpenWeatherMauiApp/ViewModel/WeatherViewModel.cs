@@ -18,8 +18,18 @@ public class WeatherViewModel : BaseViewModel
     public WeatherInfo? CurrentWeather
     {
         get => _currentWeather;
-        set => SetProperty(ref _currentWeather, value);
+        set
+        {
+            if (SetProperty(ref _currentWeather, value))
+            {
+                OnPropertyChanged(nameof(IconUrl));
+            }
+        }
     }
+
+    public string IconUrl => CurrentWeather?.Icon != null 
+        ? $"https://openweathermap.org/img/wn/{CurrentWeather.Icon}@2x.png"
+        : string.Empty;
 
     public ICommand LoadWeatherCommand { get; }
 

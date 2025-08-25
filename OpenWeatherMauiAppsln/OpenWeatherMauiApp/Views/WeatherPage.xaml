@@ -2,10 +2,13 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:OpenWeatherMauiApp.ViewModels"
+             xmlns:converters="clr-namespace:OpenWeatherMauiApp.Converters"
              x:Class="OpenWeatherMauiApp.Views.WeatherPage"
              Title="Weather">
 
-   
+    <ContentPage.Resources>
+        <converters:NotNullConverter x:Key="NotNullConverter"/>
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
@@ -22,6 +25,11 @@
        FontSize="28"
        HorizontalOptions="Center" />
 
+            <Image Source="{Binding IconUrl}" 
+                   WidthRequest="100" 
+                   HeightRequest="100" 
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding CurrentWeather, Converter={StaticResource NotNullConverter}}" />
 
             <Button Text="Refresh Weather"
                     Command="{Binding LoadWeatherCommand}"
